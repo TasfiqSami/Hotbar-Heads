@@ -1,0 +1,128 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  MODRINTH_SLUG: hotbar-heads
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - minecraft: "26.3"
+            java: "25"
+          - minecraft: "1.21.11"
+            java: "21"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.8.2"
+
+      - name: Build
+        working-directory: versions/${{ matrix.minecraft }}
+        run: gradle --no-daemon clean build
+
+      - name: Stage jar
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          cp "versions/${{ matrix.minecraft }}/build/libs/hotbar-heads-${VERSION}.jar" \
+             "dist/hotbar-heads-${VERSION}-mc${{ matrix.minecraft }}.jar"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar-${{ matrix.minecraft }}
+          path: dist/*.jar
+          if-no-files-found: error
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jar-*
+          path: dist
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.jar \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Hotbar Heads ${GITHUB_REF_NAME#v}" \
+            --generate-notes
+
+  modrinth:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jar-*
+          path: dist
+          merge-multiple: true
+
+      - name: Upload one version per Minecraft target
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_KEY }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          UA="TasfiqSami/Hotbar-Heads/${VERSION}"
+
+          PROJECT_ID=$(curl -fsS -A "$UA" "https://api.modrinth.com/v2/project/${MODRINTH_SLUG}" | jq -r .id)
+          echo "Modrinth project id: $PROJECT_ID"
+
+          for MC in 26.3 1.21.11; do
+            JAR="dist/hotbar-heads-${VERSION}-mc${MC}.jar"
+            DATA=$(jq -n \
+              --arg pid "$PROJECT_ID" \
+              --arg name "Hotbar Heads ${VERSION} (Minecraft ${MC})" \
+              --arg num "${VERSION}+mc${MC}" \
+              --arg mc "$MC" \
+              --arg file "$(basename "$JAR")" \
+              '{
+                project_id: $pid,
+                name: $name,
+                version_number: $num,
+                changelog: "See the GitHub release notes.",
+                version_type: "release",
+                loaders: ["fabric"],
+                game_versions: [$mc],
+                featured: true,
+                dependencies: [
+                  {project_id: "P7dR8mSH", dependency_type: "required"},
+                  {project_id: "mOgUt4GM", dependency_type: "optional"}
+                ],
+                file_parts: [$file],
+                primary_file: $file
+              }')
+            curl -fsS -A "$UA" \
+              -H "Authorization: ${MODRINTH_TOKEN}" \
+              -F "data=${DATA};type=application/json" \
+              -F "$(basename "$JAR")=@${JAR};type=application/java-archive" \
+              "https://api.modrinth.com/v2/version"
+            echo
+            echo "Uploaded MC ${MC}"
+          done
