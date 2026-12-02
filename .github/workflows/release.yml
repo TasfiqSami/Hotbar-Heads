@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  MODRINTH_SLUG: hotbar-heads
+  MODRINTH_PROJECT_ID: b0HBt4yu
 
 jobs:
   build:
@@ -91,8 +91,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           UA="TasfiqSami/Hotbar-Heads/${VERSION}"
 
-          PROJECT_ID=$(curl -fsS -A "$UA" "https://api.modrinth.com/v2/project/${MODRINTH_SLUG}" | jq -r .id)
-          echo "Modrinth project id: $PROJECT_ID"
+          PROJECT_ID="$MODRINTH_PROJECT_ID"
 
           for MC in 26.3 1.21.11; do
             JAR="dist/hotbar-heads-${VERSION}-mc${MC}.jar"
