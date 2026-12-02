@@ -1,0 +1,86 @@
+# Hotbar Heads
+
+[![License: LGPL-3.0](https://img.shields.io/badge/License-LGPL--3.0-blue.svg)](LICENSE)
+
+A lightweight, configurable, client-side Fabric HUD mod that displays your current player-skin head above the vanilla XP-level text, with your player name directly underneath.
+
+**Developer:** Tasfiq  
+**Version:** 1.1.5  
+**Mod ID:** `hotbar_heads`  
+**License:** LGPL-3.0-only  
+**Repository:** https://github.com/TasfiqSami/Hotbar-Heads
+
+## Features
+
+- Displays your current Minecraft skin head above the XP-level text.
+- Optionally displays your in-game name directly below the head.
+- Optional skin hat/outer layer and name background.
+- Configurable head size, head-to-name spacing, and vertical position.
+- Responsive positioning based on the current GUI-scaled screen dimensions.
+- Long names are shortened to fit the available HUD width.
+- Reads the active player skin during HUD rendering; it does not replace, register, or modify skin textures.
+- Settings screen is available through Mod Menu.
+- Client-side only. Nothing needs to be installed on a multiplayer server.
+
+## Compatibility
+
+The repository contains two separate build targets. Install only the JAR matching your exact Minecraft version.
+
+| Minecraft | Build JDK | Fabric Loader | Fabric API | Mod Menu |
+|---|---:|---|---|---|
+| 26.3 | 25+ | 0.20.1+ | 0.168.0+26.3 | 21.0.2 (optional) |
+| 1.21.11 | 21+ | 0.18.1+ | 0.141.6+1.21.11 | 17.0.1 (optional) |
+
+Other versions are not claimed to be compatible until a dedicated build target has been added and tested.
+
+## Installation
+
+1. Install Fabric Loader for your Minecraft version.
+2. Install the matching Fabric API version listed above.
+3. Install the matching Mod Menu version to access the in-game settings screen. Mod Menu is optional; without it, the mod uses saved/default settings.
+4. Download the JAR for your Minecraft version from the [GitHub Releases](https://github.com/TasfiqSami/Hotbar-Heads/releases) page.
+5. Copy the JAR into your Minecraft instance's `mods` folder and launch the Fabric profile.
+
+This is a client-side HUD mod. Do not install it on a dedicated server.
+
+## Configure in-game
+
+1. Open **Mods** from the title screen or pause menu.
+2. Select **Hotbar Heads**.
+3. Open **Configure**.
+4. Settings save automatically to `config/hotbar-heads.properties`.
+
+Available options:
+
+| Setting | Function |
+|---|---|
+| Head | Show or hide the skin head |
+| IGN | Show or hide the player name below the head |
+| Hat layer | Show or hide the skin's hat/outer layer |
+| Name background | Add a subtle background behind the player name |
+| Head size | Set the head size from 8 to 32 GUI pixels |
+| Head/IGN gap | Adjust spacing between the head and name |
+| Vertical lift | Move the complete overlay upward |
+| Reset | Restore default settings |
+
+You can also edit `config/hotbar-heads.properties` while Minecraft is closed.
+
+## Texture safety
+
+Hotbar Heads does not create, replace, register, or modify player skin textures. It draws the head UV regions from the skin texture Minecraft already provides. The current skin texture is resolved during HUD rendering so Minecraft skin updates are reflected.
+
+## Build from source
+
+Requirements: JDK 25+ for Minecraft 26.3, JDK 21+ for Minecraft 1.21.11, Gradle 9.8.2, and internet access for dependencies.
+
+```bash
+cd versions/26.3 && gradle build
+# or
+cd versions/1.21.11 && gradle build
+```
+
+Output JARs are created under `versions/<minecraft-version>/build/libs/`.
+
+## License
+
+LGPL-3.0-only. See [LICENSE](LICENSE).

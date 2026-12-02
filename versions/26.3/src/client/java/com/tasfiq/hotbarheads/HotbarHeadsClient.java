@@ -1,0 +1,92 @@
+package com.tasfiq.hotbarheads;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
+
+/**
+ * Client HUD overlay. It reads the live skin texture each render and never
+ * replaces, edits, or registers a texture of its own. Made by Tasfiq.
+ */
+public final class HotbarHeadsClient implements ClientModInitializer {
+    private static final Identifier HUD_ELEMENT_ID =
+            Identifier.fromNamespaceAndPath("hotbar_heads", "player_head_and_ign");
+    private static final int XP_TEXT_TOP_OFFSET = 35;
+    private static final int XP_GAP = 3;
+    private static final int TEXT_HEIGHT = 9;
+
+    @Override
+    public void onInitializeClient() {
+        HotbarHeadsConfig.load();
+        HudElementRegistry.attachElementBefore(
+                VanillaHudElements.CHAT,
+                HUD_ELEMENT_ID,
+                HotbarHeadsClient::renderHud
+        );
+    }
+
+    private static void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+        Minecraft client = Minecraft.getInstance();
+        if (client.player == null || client.gui.hud.isHidden()) return;
+
+        boolean showHead = HotbarHeadsConfig.showHead;
+        boolean showIgn = HotbarHeadsConfig.showIgn;
+        if (!showHead && !showIgn) return;
+
+        int screenWidth = graphics.guiWidth();
+        int screenHeight = graphics.guiHeight();
+        int centerX = screenWidth / 2;
+        int headSize = Math.min(HotbarHeadsConfig.headSize, Math.max(8, screenWidth - 16));
+        int gap = HotbarHeadsConfig.gap;
+        int xpTop = screenHeight - XP_TEXT_TOP_OFFSET + HotbarHeadsConfig.verticalOffset;
+        int headY = 0;
+        int ignY = 0;
+
+        if (showHead && showIgn) {
+            headY = xpTop - XP_GAP - TEXT_HEIGHT - gap - headSize;
+            ignY = headY + headSize + gap;
+        } else if (showHead) {
+            headY = xpTop - XP_GAP - headSize;
+        } else {
+            ignY = xpTop - XP_GAP - TEXT_HEIGHT;
+        }
+
+        if (showHead) {
+            // Resolve the active skin texture every frame so skin changes are reflected immediately.
+            Identifier skinTexture = client.player.getSkin().body().texturePath();
+            int headX = centerX - headSize / 2;
+            graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
+                    headX, headY, 8.0F, 8.0F, headSize, headSize, 8, 8, 64, 64);
+            if (HotbarHeadsConfig.showHatLayer) {
+                graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
+                        headX, headY, 40.0F, 8.0F, headSize, headSize, 8, 8, 64, 64);
+            }
+        }
+
+        if (showIgn) {
+            String ign = client.player.getScoreboardName();
+            int maxTextWidth = Math.max(24, screenWidth - 16);
+            String visibleIgn = fitText(client, ign, maxTextWidth);
+            int textWidth = client.font.width(visibleIgn);
+            if (HotbarHeadsConfig.showNameBackground) {
+                graphics.fill(centerX - textWidth / 2 - 3, ignY - 1,
+                        centerX + textWidth / 2 + 3, ignY + TEXT_HEIGHT, 0x90000000);
+            }
+            graphics.centeredText(client.font, visibleIgn, centerX, ignY, 0xFFFFFFFF);
+        }
+    }
+
+    private static String fitText(Minecraft client, String text, int maxWidth) {
+        if (client.font.width(text) <= maxWidth) return text;
+        String candidate = text;
+        while (!candidate.isEmpty() && client.font.width(candidate + "…") > maxWidth) {
+            candidate = candidate.substring(0, candidate.length() - 1);
+        }
+        return candidate.isEmpty() ? "…" : candidate + "…";
+    }
+}
