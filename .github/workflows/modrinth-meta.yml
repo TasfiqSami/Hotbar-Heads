@@ -7,12 +7,11 @@ jobs:
       - env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: |
-          set -euo pipefail
-          CODE=$(curl -sS -o resp.txt -w "%{http_code}" -X PATCH \
-            -A "TasfiqSami/Hotbar-Heads/meta" \
+          UA="TasfiqSami/Hotbar-Heads/meta"
+          echo "== current version object (environment-related keys)"
+          curl -sS -A "$UA" "https://api.modrinth.com/v2/version/Hfff2cAf" | jq 'with_entries(select(.key|test("env|client|server")))'
+          echo "== try PATCH on one version"
+          CODE=$(curl -sS -o resp.txt -w "%{http_code}" -X PATCH -A "$UA" \
             -H "Authorization: ${MODRINTH_TOKEN}" -H "Content-Type: application/json" \
-            -d '{"client_side":"required","server_side":"unsupported"}' \
-            "https://api.modrinth.com/v2/project/b0HBt4yu")
-          echo "PATCH HTTP $CODE"; cat resp.txt
-          curl -sS -A "TasfiqSami/Hotbar-Heads/meta" "https://api.modrinth.com/v2/project/b0HBt4yu" \
-            | jq '{client_side,server_side,status,license,project_type}'
+            -d '{"environment":"client_only"}' "https://api.modrinth.com/v2/version/Hfff2cAf")
+          echo "HTTP $CODE"; cat resp.txt | head -c 600
