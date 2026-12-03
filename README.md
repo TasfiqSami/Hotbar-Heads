@@ -5,7 +5,7 @@
 A lightweight, configurable, client-side Fabric HUD mod that displays your current player-skin head above the vanilla XP-level text, with your player name directly underneath.
 
 **Developer:** Tasfiq  
-**Version:** 1.1.5  
+**Version:** 1.1.6  
 **Mod ID:** `hotbar_heads`  
 **License:** LGPL-3.0-only  
 **Repository:** https://github.com/TasfiqSami/Hotbar-Heads
@@ -24,14 +24,16 @@ A lightweight, configurable, client-side Fabric HUD mod that displays your curre
 
 ## Compatibility
 
-The repository contains two separate build targets. Install only the JAR matching your exact Minecraft version.
+Each Minecraft version has its own build target. Install only the JAR matching your exact Minecraft version.
 
 | Minecraft | Build JDK | Fabric Loader | Fabric API | Mod Menu |
 |---|---:|---|---|---|
 | 26.3 | 25+ | 0.20.1+ | 0.168.0+26.3 | 21.0.2 (optional) |
+| 26.2 | 25+ | 0.19.3+ | 0.161.0+26.2 | 20.0.4 (optional) |
+| 26.1.x | 25+ | 0.19.3+ | 0.155.3+26.1.2 | 18.0.2 (optional) |
 | 1.21.11 | 21+ | 0.18.1+ | 0.141.6+1.21.11 | 17.0.1 (optional) |
 
-Other versions are not claimed to be compatible until a dedicated build target has been added and tested.
+Other versions are not claimed to be compatible.
 
 ## Installation
 
@@ -71,12 +73,10 @@ Hotbar Heads does not create, replace, register, or modify player skin textures.
 
 ## Build from source
 
-Requirements: JDK 25+ for Minecraft 26.3, JDK 21+ for Minecraft 1.21.11, Gradle 9.8.2, and internet access for dependencies.
+Requirements: JDK 25+ for Minecraft 26.x, JDK 21+ for Minecraft 1.21.11, Gradle 9.8.2, and internet access for dependencies.
 
 ```bash
-cd versions/26.3 && gradle build
-# or
-cd versions/1.21.11 && gradle build
+cd versions/26.3 && gradle build   # or 26.2, 26.1, 1.21.11
 ```
 
 Output JARs are created under `versions/<minecraft-version>/build/libs/`.

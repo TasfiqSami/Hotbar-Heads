@@ -1,9 +1,12 @@
 name: Release
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version without the v (must match mod_version), e.g. 1.1.6"
+        required: true
+        default: "1.1.6"
 
 permissions:
   contents: read
@@ -19,6 +22,10 @@ jobs:
       matrix:
         include:
           - minecraft: "26.3"
+            java: "25"
+          - minecraft: "26.2"
+            java: "25"
+          - minecraft: "26.1"
             java: "25"
           - minecraft: "1.21.11"
             java: "21"
@@ -41,7 +48,7 @@ jobs:
       - name: Stage jar
         run: |
           set -euo pipefail
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${{ inputs.version }}"
           mkdir -p dist
           cp "versions/${{ matrix.minecraft }}/build/libs/hotbar-heads-${VERSION}.jar" \
              "dist/hotbar-heads-${VERSION}-mc${{ matrix.minecraft }}.jar"
@@ -64,17 +71,18 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - name: Create release
+      - name: Create release (creates the tag on this commit)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.jar \
+          gh release create "v${{ inputs.version }}" dist/*.jar \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Hotbar Heads ${GITHUB_REF_NAME#v}" \
+            --target "$GITHUB_SHA" \
+            --title "Hotbar Heads ${{ inputs.version }}" \
             --generate-notes
 
   modrinth:
-    needs: build
+    needs: github-release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -88,24 +96,27 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: |
           set -euo pipefail
-          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ -z "$MODRINTH_TOKEN" ]]; then echo "MODRINTH_TOKEN secret is empty" >&2; exit 1; fi
+          VERSION="${{ inputs.version }}"
           UA="TasfiqSami/Hotbar-Heads/${VERSION}"
 
-          PROJECT_ID="$MODRINTH_PROJECT_ID"
-
-          for MC in 26.3 1.21.11; do
+          for MC in 26.3 26.2 26.1 1.21.11; do
+            case "$MC" in
+              26.1) GV="26.1.2" ;;
+              *)    GV="$MC" ;;
+            esac
             JAR="dist/hotbar-heads-${VERSION}-mc${MC}.jar"
             DATA=$(jq -n \
-              --arg pid "$PROJECT_ID" \
-              --arg name "Hotbar Heads ${VERSION} (Minecraft ${MC})" \
-              --arg num "${VERSION}+mc${MC}" \
-              --arg mc "$MC" \
+              --arg pid "$MODRINTH_PROJECT_ID" \
+              --arg name "Hotbar Heads ${VERSION} (Minecraft ${GV})" \
+              --arg num "${VERSION}+mc${GV}" \
+              --arg mc "$GV" \
               --arg file "$(basename "$JAR")" \
               '{
                 project_id: $pid,
                 name: $name,
                 version_number: $num,
-                changelog: "See the GitHub release notes.",
+                changelog: "Adds support for Minecraft 26.2 and 26.1.x.",
                 version_type: "release",
                 loaders: ["fabric"],
                 game_versions: [$mc],
@@ -117,11 +128,12 @@ jobs:
                 file_parts: [$file],
                 primary_file: $file
               }')
-            curl -fsS -A "$UA" \
+            CODE=$(curl -sS -o resp.json -w "%{http_code}" -A "$UA" \
               -H "Authorization: ${MODRINTH_TOKEN}" \
               -F "data=${DATA};type=application/json" \
               -F "$(basename "$JAR")=@${JAR};type=application/java-archive" \
-              "https://api.modrinth.com/v2/version"
-            echo
-            echo "Uploaded MC ${MC}"
+              "https://api.modrinth.com/v2/version")
+            echo "HTTP $CODE"
+            jq -r 'if .id then "created version " + .id else . end' resp.json || cat resp.json
+            if [[ "$CODE" != 200 ]]; then exit 1; fi
           done
