@@ -1,0 +1,17 @@
+name: Probe versions
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in \
+            https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml \
+            https://maven.terraformersmc.com/com/terraformersmc/modmenu/maven-metadata.xml \
+            https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml \
+            https://maven.fabricmc.net/net/fabricmc/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/maven-metadata.xml \
+            https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml; do
+            echo "== $u"
+            curl -fsS "$u" | grep -oE '<version>[^<]+' | sed 's/<version>//' | tail -400 | grep -E '\+26\.[123]|^26\.|^21\.|^20\.|^0\.(19|20)|^1\.(1[5-9]|2)' | tail -60 | tr '\n' ' '
+            echo
+          done
