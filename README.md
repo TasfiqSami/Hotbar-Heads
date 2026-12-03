@@ -1,13 +1,13 @@
 # Hotbar Heads
 
-[![License: LGPL-3.0](https://img.shields.io/badge/License-LGPL--3.0-blue.svg)](LICENSE)
+[![License: Source-Available](https://img.shields.io/badge/License-Source--Available-orange.svg)](LICENSE)
 
 A lightweight, configurable, client-side Fabric HUD mod that displays your current player-skin head above the vanilla XP-level text, with your player name directly underneath.
 
 **Developer:** Tasfiq  
 **Version:** 1.1.6  
 **Mod ID:** `hotbar_heads`  
-**License:** LGPL-3.0-only  
+**License:** Hotbar Heads Source-Available License 1.0  
 **Repository:** https://github.com/TasfiqSami/Hotbar-Heads
 
 ## Features
@@ -81,6 +81,14 @@ cd versions/26.3 && gradle build   # or 26.2, 26.1, 1.21.11
 
 Output JARs are created under `versions/<minecraft-version>/build/libs/`.
 
+## Contributing
+
+Pull requests and issues are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [CONTRIBUTORS.md](CONTRIBUTORS.md) and [SECURITY.md](SECURITY.md).
+
+## Packages
+
+Builds are also published as Maven packages on [GitHub Packages](https://github.com/TasfiqSami/Hotbar-Heads/packages), one artifact per Minecraft version (`com.tasfiq.hotbarheads:hotbar-heads-mc<version>`).
+
 ## License
 
-LGPL-3.0-only. See [LICENSE](LICENSE).
+Hotbar Heads is **source-available**, not open source. You can read the code, fork it on GitHub to learn from it or to contribute, and run or modify it for your own personal use. You may **not** redistribute it, publish builds of it, or release your own mod based on it. See [LICENSE](LICENSE) for the full terms.

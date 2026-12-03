@@ -36,4 +36,4 @@ jobs:
           gradle-version: "9.8.2"
       - name: Build
         working-directory: versions/${{ matrix.minecraft }}
-        run: gradle --no-daemon clean build
+        run: gradle --no-daemon clean build publishToMavenLocal
