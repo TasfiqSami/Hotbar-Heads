@@ -61,11 +61,14 @@ jobs:
                 file_parts: [$file],
                 primary_file: $file
               }')
-            curl -fsS -A "$UA" \
+            CODE=$(curl -sS -o resp.json -w "%{http_code}" -A "$UA" \
               -H "Authorization: ${MODRINTH_TOKEN}" \
-              --form-string "data=${DATA};type=application/json" \
+              -F "data=${DATA};type=application/json" \
               -F "$(basename "$JAR")=@${JAR};type=application/java-archive" \
-              "https://api.modrinth.com/v2/version"
+              "https://api.modrinth.com/v2/version")
+            echo "HTTP $CODE"
+            cat resp.json | jq -r 'if .id then "created version " + .id else . end' || cat resp.json
+            if [[ "$CODE" != 200 ]]; then exit 1; fi
             echo
             echo "Uploaded MC ${MC}"
           done
