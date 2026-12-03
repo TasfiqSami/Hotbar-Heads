@@ -2,7 +2,7 @@
 
 [![License: PolyForm Strict](https://img.shields.io/badge/License-PolyForm%20Strict%201.0.0-orange.svg)](LICENSE)
 
-A lightweight, configurable, client-side Fabric HUD mod that displays your current player-skin head above the vanilla XP-level text, with your player name directly underneath.
+Your face, right where you look. Hotbar Heads is a lightweight, client-side Fabric mod that shows your current player-skin head above the XP level, with your name underneath, so your HUD feels like yours. Resize it, move it, hide the name or add a hat layer from the in-game settings, with no server install needed.
 
 **Developer:** Tasfiq  
 **Version:** 1.1.6  
