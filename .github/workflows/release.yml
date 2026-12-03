@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version without the v (must match mod_version), e.g. 1.1.6"
+        description: "Release version without the v (must match mod_version), e.g. 1.1.7"
         required: true
-        default: "1.1.6"
+        default: "1.1.7"
 
 permissions:
   contents: read
@@ -116,7 +116,7 @@ jobs:
                 project_id: $pid,
                 name: $name,
                 version_number: $num,
-                changelog: "Adds support for Minecraft 26.2 and 26.1.x.",
+                changelog: "License updated to PolyForm Strict 1.0.0. No gameplay changes.",
                 version_type: "release",
                 loaders: ["fabric"],
                 game_versions: [$mc],
