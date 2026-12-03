@@ -85,7 +85,7 @@ jobs:
 
       - name: Upload one version per Minecraft target
         env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_KEY }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: |
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
