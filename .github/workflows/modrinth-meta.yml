@@ -1,0 +1,18 @@
+name: Modrinth project settings
+on: workflow_dispatch
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          CODE=$(curl -sS -o resp.txt -w "%{http_code}" -X PATCH \
+            -A "TasfiqSami/Hotbar-Heads/meta" \
+            -H "Authorization: ${MODRINTH_TOKEN}" -H "Content-Type: application/json" \
+            -d '{"client_side":"required","server_side":"unsupported"}' \
+            "https://api.modrinth.com/v2/project/b0HBt4yu")
+          echo "PATCH HTTP $CODE"; cat resp.txt
+          curl -sS -A "TasfiqSami/Hotbar-Heads/meta" "https://api.modrinth.com/v2/project/b0HBt4yu" \
+            | jq '{client_side,server_side,status,license,project_type}'
