@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ["26.3", "26.2", "26.1", "1.21.11"]
+        include:
+          - minecraft: "26.3"
+            java: "25"
+          - minecraft: "26.2"
+            java: "25"
+          - minecraft: "26.1"
+            java: "25"
+          - minecraft: "1.21.11"
+            java: "21"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.8.2"
+      - name: Build
+        working-directory: versions/${{ matrix.minecraft }}
+        run: gradle --no-daemon clean build

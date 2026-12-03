@@ -1,0 +1,60 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+    maven { name = "Fabric"; url = "https://maven.fabricmc.net/" }
+    maven { name = "Terraformers"; url = "https://maven.terraformersmc.com/" }
+    mavenCentral()
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "hotbar_heads" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // Mod Menu 21.x uses the regular compile/runtime classpath on Minecraft 26.x.
+    // This dependency is not shaded or bundled into the output JAR.
+    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+}
+
+def resolvedModVersion = project.version.toString()
+tasks.named('processResources').configure {
+    inputs.property 'version', resolvedModVersion
+    filesMatching('fabric.mod.json') {
+        expand 'version': resolvedModVersion
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+def licenseArchiveName = project.name
+tasks.named('jar').configure {
+    from(rootProject.file('../../LICENSE')) {
+        rename { "LICENSE_${licenseArchiveName}" }
+    }
+}
