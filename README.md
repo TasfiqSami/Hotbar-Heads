@@ -1,13 +1,13 @@
 # Hotbar Heads
 
-[![License: Source-Available](https://img.shields.io/badge/License-Source--Available-orange.svg)](LICENSE)
+[![License: PolyForm Strict](https://img.shields.io/badge/License-PolyForm%20Strict%201.0.0-orange.svg)](LICENSE)
 
 A lightweight, configurable, client-side Fabric HUD mod that displays your current player-skin head above the vanilla XP-level text, with your player name directly underneath.
 
 **Developer:** Tasfiq  
 **Version:** 1.1.6  
 **Mod ID:** `hotbar_heads`  
-**License:** Hotbar Heads Source-Available License 1.0  
+**License:** [PolyForm Strict 1.0.0](LICENSE)  
 **Repository:** https://github.com/TasfiqSami/Hotbar-Heads
 
 ## Features
@@ -91,4 +91,4 @@ Builds are also published as Maven packages on [GitHub Packages](https://github.
 
 ## License
 
-Hotbar Heads is **source-available**, not open source. You can read the code, fork it on GitHub to learn from it or to contribute, and run or modify it for your own personal use. You may **not** redistribute it, publish builds of it, or release your own mod based on it. See [LICENSE](LICENSE) for the full terms.
+Hotbar Heads is **source-available**, not open source, and is licensed under the [PolyForm Strict License 1.0.0](LICENSE). In short: you can read the code and use the mod for noncommercial purposes, but you may not distribute it or make changes or new works based on it. Forking on GitHub to read or to contribute is allowed (see [CONTRIBUTING.md](CONTRIBUTING.md)).

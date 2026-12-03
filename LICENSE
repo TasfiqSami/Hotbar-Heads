@@ -1,80 +1,61 @@
-Hotbar Heads Source-Available License, Version 1.0
+# PolyForm Strict License 1.0.0
 
-Copyright (c) 2026 Tasfiq (TasfiqSami). All rights reserved, except for the
-permissions expressly granted below.
+<https://polyformproject.org/licenses/strict/1.0.0>
 
-This is a source-available license. It is NOT an open-source license as defined
-by the Open Source Initiative.
+## Acceptance
 
-1. WHAT YOU MAY DO
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
 
-   You may, free of charge:
+## Copyright License
 
-   a) View, read and study the source code, and learn from how it works.
-   b) Fork the repository on GitHub, solely to study it or to prepare
-      contributions to the official repository.
-   c) Build, run and modify the code on your own devices for your own personal,
-      non-commercial use, without sharing the result with anyone else.
-   d) Submit contributions (issues, pull requests) to the official repository,
-      subject to section 4.
-   e) Use the officially released JAR files, as published by the Owner on the
-      official GitHub repository or the official Modrinth project, for
-      playing Minecraft.
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose, other than distributing the software or making changes or new works based on the software.
 
-2. WHAT YOU MAY NOT DO
+## Patent License
 
-   Unless you have the Owner's prior written permission, you may not:
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
 
-   a) Distribute, upload, mirror, host, re-publish or otherwise make available
-      this project, any modified version of it, or any build (JAR) of either,
-      on any platform or website, including Modrinth, CurseForge, GitHub
-      Releases of a fork, file hosts, launchers, modpacks or server download
-      pages.
-   b) Publish, release or sell a mod, plugin, library or any other product that
-      is derived from, based on, or contains all or a substantial part of this
-      project's source code, assets or design.
-   c) Sell, sublicense or commercially exploit this project or any part of it.
-   d) Remove or alter copyright, license or attribution notices.
-   e) Use the name "Hotbar Heads", its icon or its branding in a way that
-      suggests your work is the official project or is endorsed by the Owner.
-   f) Present this project's code or assets as your own work.
+## Noncommercial Purposes
 
-3. OWNERSHIP
+Any noncommercial purpose is a permitted purpose.
 
-   The project, its code, assets and name remain the exclusive property of the
-   Owner. No ownership rights are transferred to you. All rights not expressly
-   granted in this license are reserved.
+## Personal Uses
 
-4. CONTRIBUTIONS
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
 
-   By submitting a contribution (code, text, assets or other material) to the
-   official repository, you confirm that you wrote it or have the right to
-   submit it, and you grant the Owner a perpetual, worldwide, irrevocable,
-   royalty-free, sublicensable license to use, modify, publish and distribute
-   your contribution as part of this project under any license the Owner
-   chooses. You keep no right to redistribute your contribution as part of a
-   copy of this project. Contributors are credited in CONTRIBUTORS.md at the
-   Owner's discretion.
+## Noncommercial Organizations
 
-5. TERMINATION
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
 
-   Your rights under this license end automatically if you violate it. When
-   they end, you must stop using, and delete, any copies you made other than
-   the officially released JAR files you are using for playing Minecraft.
+## Fair Use
 
-6. EXISTING RELEASES
+You may have "fair use" rights for the software under the law. These terms do not limit them.
 
-   Copies of the project that were distributed by the Owner under an earlier
-   license remain available to their recipients under the license that applied
-   when they received them. This license applies to all later versions.
+## No Other Rights
 
-7. NO WARRANTY
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
 
-   THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-   OWNER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT
-   OF OR IN CONNECTION WITH THE PROJECT OR ITS USE.
+## Patent Defense
 
-For permission requests, open an issue at
-https://github.com/TasfiqSami/Hotbar-Heads/issues.
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.
+
+Required Notice: Copyright (c) 2026 Tasfiq (https://github.com/TasfiqSami)

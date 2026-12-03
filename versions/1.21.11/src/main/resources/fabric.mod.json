@@ -7,7 +7,7 @@
   "authors": [
     "Tasfiq"
   ],
-  "license": "Hotbar Heads Source-Available License 1.0",
+  "license": "PolyForm-Strict-1.0.0",
   "icon": "assets/hotbar_heads/icon.png",
   "environment": "client",
   "entrypoints": {
