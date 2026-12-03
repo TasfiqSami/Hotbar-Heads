@@ -32,7 +32,7 @@ public final class HotbarHeadsClient implements ClientModInitializer {
 
     private static void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player == null || client.gui.hud.isHidden()) return;
+        if (client.player == null || client.options.hideGui) return;
 
         boolean showHead = HotbarHeadsConfig.showHead;
         boolean showIgn = HotbarHeadsConfig.showIgn;

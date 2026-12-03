@@ -5,4 +5,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'hotbar-heads-26.3'
+rootProject.name = 'hotbar-heads-26.1'
