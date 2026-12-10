@@ -13,6 +13,7 @@ public final class HotbarHeadsConfigScreen extends Screen {
     private Button hatButton;
     private Button backgroundButton;
     private Button inlineButton;
+    private Button head3dButton;
     private int controlsTop;
     private int rowHeight;
     private int rowGap;
@@ -33,7 +34,7 @@ public final class HotbarHeadsConfigScreen extends Screen {
         contentWidth = Math.max(1, Math.min(340, this.width - 20));
         contentLeft = Math.max(0, (this.width - contentWidth) / 2);
         compactLayout = this.width < 360;
-        int toggleRows = compactLayout ? 5 : 3;
+        int toggleRows = compactLayout ? 6 : 3;
         valueStartRow = toggleRows;
         footerRow = valueStartRow + 3;
         int rowCount = footerRow + 1;
@@ -55,6 +56,8 @@ public final class HotbarHeadsConfigScreen extends Screen {
                     () -> { HotbarHeadsConfig.showNameBackground = !HotbarHeadsConfig.showNameBackground; updateToggleLabels(); save(); }, contentLeft, rowY(3), contentWidth));
             inlineButton = addRenderableWidget(toggleButton("Head beside name", HotbarHeadsConfig.inlineHead,
                     () -> { HotbarHeadsConfig.inlineHead = !HotbarHeadsConfig.inlineHead; updateToggleLabels(); save(); }, contentLeft, rowY(4), contentWidth));
+            head3dButton = addRenderableWidget(toggleButton("3D head", HotbarHeadsConfig.head3d,
+                    () -> { HotbarHeadsConfig.head3d = !HotbarHeadsConfig.head3d; updateToggleLabels(); save(); }, contentLeft, rowY(5), contentWidth));
         } else {
             headButton = addRenderableWidget(toggleButton("Head", HotbarHeadsConfig.showHead,
                     () -> { HotbarHeadsConfig.showHead = !HotbarHeadsConfig.showHead; updateToggleLabels(); save(); }, contentLeft, rowY(0), half));
@@ -65,7 +68,9 @@ public final class HotbarHeadsConfigScreen extends Screen {
             backgroundButton = addRenderableWidget(toggleButton("Name BG", HotbarHeadsConfig.showNameBackground,
                     () -> { HotbarHeadsConfig.showNameBackground = !HotbarHeadsConfig.showNameBackground; updateToggleLabels(); save(); }, contentLeft + half + 6, rowY(1), half));
             inlineButton = addRenderableWidget(toggleButton("Head beside name", HotbarHeadsConfig.inlineHead,
-                    () -> { HotbarHeadsConfig.inlineHead = !HotbarHeadsConfig.inlineHead; updateToggleLabels(); save(); }, contentLeft, rowY(2), contentWidth));
+                    () -> { HotbarHeadsConfig.inlineHead = !HotbarHeadsConfig.inlineHead; updateToggleLabels(); save(); }, contentLeft, rowY(2), half));
+            head3dButton = addRenderableWidget(toggleButton("3D head", HotbarHeadsConfig.head3d,
+                    () -> { HotbarHeadsConfig.head3d = !HotbarHeadsConfig.head3d; updateToggleLabels(); save(); }, contentLeft + half + 6, rowY(2), half));
         }
 
         addValueButtons(rowY(valueStartRow), 0);
@@ -96,6 +101,7 @@ public final class HotbarHeadsConfigScreen extends Screen {
         if (hatButton != null) hatButton.setMessage(toggleText("Hat layer", HotbarHeadsConfig.showHatLayer));
         if (backgroundButton != null) backgroundButton.setMessage(toggleText("Name BG", HotbarHeadsConfig.showNameBackground));
         if (inlineButton != null) inlineButton.setMessage(toggleText("Head beside name", HotbarHeadsConfig.inlineHead));
+        if (head3dButton != null) head3dButton.setMessage(toggleText("3D head", HotbarHeadsConfig.head3d));
     }
 
     private void addValueButtons(int y, int type) {

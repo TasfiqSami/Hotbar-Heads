@@ -19,6 +19,7 @@ public final class HotbarHeadsConfig {
     public static boolean showHatLayer = true;
     public static boolean showNameBackground = false;
     public static boolean inlineHead = false;
+    public static boolean head3d = false;
     public static int headSize = 16;
     public static int gap = 2;
     public static int verticalOffset = 0;
@@ -39,6 +40,7 @@ public final class HotbarHeadsConfig {
             showHatLayer = Boolean.parseBoolean(properties.getProperty("showHatLayer", "true"));
             showNameBackground = Boolean.parseBoolean(properties.getProperty("showNameBackground", "false"));
             inlineHead = Boolean.parseBoolean(properties.getProperty("inlineHead", "false"));
+            head3d = Boolean.parseBoolean(properties.getProperty("head3d", "false"));
             headSize = clamp(parseInt(properties, "headSize", 16), 8, 32);
             gap = clamp(parseInt(properties, "gap", 2), 0, 10);
             verticalOffset = clamp(parseInt(properties, "verticalOffset", 0), -32, 0);
@@ -54,6 +56,7 @@ public final class HotbarHeadsConfig {
         properties.setProperty("showHatLayer", Boolean.toString(showHatLayer));
         properties.setProperty("showNameBackground", Boolean.toString(showNameBackground));
         properties.setProperty("inlineHead", Boolean.toString(inlineHead));
+        properties.setProperty("head3d", Boolean.toString(head3d));
         properties.setProperty("headSize", Integer.toString(clamp(headSize, 8, 32)));
         properties.setProperty("gap", Integer.toString(clamp(gap, 0, 10)));
         properties.setProperty("verticalOffset", Integer.toString(clamp(verticalOffset, -32, 0)));
@@ -74,6 +77,7 @@ public final class HotbarHeadsConfig {
         showHatLayer = true;
         showNameBackground = false;
         inlineHead = false;
+        head3d = false;
         headSize = 16;
         gap = 2;
         verticalOffset = 0;

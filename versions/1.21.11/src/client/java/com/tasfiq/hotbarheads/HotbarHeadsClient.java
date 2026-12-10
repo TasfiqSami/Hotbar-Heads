@@ -65,12 +65,7 @@ public final class HotbarHeadsClient implements ClientModInitializer {
             // Resolve the active skin texture every frame so skin changes are reflected immediately.
             Identifier skinTexture = client.player.getSkin().body().texturePath();
             int headX = centerX - headSize / 2;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
-                    headX, headY, 8.0F, 8.0F, headSize, headSize, 8, 8, 64, 64);
-            if (HotbarHeadsConfig.showHatLayer) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
-                        headX, headY, 40.0F, 8.0F, headSize, headSize, 8, 8, 64, 64);
-            }
+            drawHead(graphics, skinTexture, headX, headY, headSize);
         }
 
         if (showIgn) {
@@ -89,7 +84,7 @@ public final class HotbarHeadsClient implements ClientModInitializer {
     /** Head and name on one row: head on the left, name beside it. */
     private static void renderInline(GuiGraphics graphics, Minecraft client, int centerX,
                                      int screenWidth, int headSize, int gap, int xpTop) {
-        int spacing = gap + 2;
+        int spacing = gap + 2 + (HotbarHeadsConfig.head3d ? depthFor(headSize) : 0);
         int rowHeight = Math.max(headSize, TEXT_HEIGHT);
         int rowTop = xpTop - XP_GAP - rowHeight;
         int maxTextWidth = Math.max(24, screenWidth - 16 - headSize - spacing);
@@ -101,16 +96,32 @@ public final class HotbarHeadsClient implements ClientModInitializer {
         int textY = rowTop + (rowHeight - TEXT_HEIGHT) / 2;
 
         Identifier skinTexture = client.player.getSkin().body().texturePath();
-        graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
-                headX, headY, 8.0F, 8.0F, headSize, headSize, 8, 8, 64, 64);
-        if (HotbarHeadsConfig.showHatLayer) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
-                    headX, headY, 40.0F, 8.0F, headSize, headSize, 8, 8, 64, 64);
-        }
+        drawHead(graphics, skinTexture, headX, headY, headSize);
         if (HotbarHeadsConfig.showNameBackground) {
             graphics.fill(textX - 2, textY - 1, textX + textWidth + 2, textY + TEXT_HEIGHT, 0x90000000);
         }
         drawCentered(graphics, client, visibleIgn, textX + textWidth / 2, textY);
+    }
+
+    /** Draws the head. With "3D head" on, darkened copies behind the face give it a thick, block-like edge. */
+    private static void drawHead(GuiGraphics graphics, Identifier skinTexture, int x, int y, int size) {
+        if (HotbarHeadsConfig.head3d) {
+            for (int i = depthFor(size); i >= 1; i--) {
+                graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
+                        x + i, y + i, 8.0F, 8.0F, size, size, 8, 8, 64, 64);
+                graphics.fill(x + i, y + i, x + i + size, y + i + size, 0x66000000);
+            }
+        }
+        graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
+                x, y, 8.0F, 8.0F, size, size, 8, 8, 64, 64);
+        if (HotbarHeadsConfig.showHatLayer) {
+            graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
+                    x, y, 40.0F, 8.0F, size, size, 8, 8, 64, 64);
+        }
+    }
+
+    private static int depthFor(int size) {
+        return Math.max(1, size / 8);
     }
 
     private static void drawCentered(GuiGraphics graphics, Minecraft client, String text, int centerX, int y) {
