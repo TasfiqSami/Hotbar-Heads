@@ -5,7 +5,7 @@
 Your face, right where you look. Hotbar Heads is a lightweight, client-side Fabric mod that shows your current player-skin head above the XP level, with your name underneath, so your HUD feels like yours. Resize it, move it, hide the name or add a hat layer from the in-game settings, with no server install needed.
 
 **Developer:** Tasfiq  
-**Version:** 1.1.7  
+**Version:** 1.1.8  
 **Mod ID:** `hotbar_heads`  
 **License:** [PolyForm Strict 1.0.0](LICENSE)  
 **Repository:** https://github.com/TasfiqSami/Hotbar-Heads

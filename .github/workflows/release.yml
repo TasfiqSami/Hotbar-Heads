@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version without the v (must match mod_version), e.g. 1.1.7"
+        description: "Release version without the v (must match mod_version), e.g. 1.1.8"
         required: true
-        default: "1.1.7"
+        default: "1.1.8"
 
 permissions:
   contents: read
@@ -116,7 +116,7 @@ jobs:
                 project_id: $pid,
                 name: $name,
                 version_number: $num,
-                changelog: "License updated to PolyForm Strict 1.0.0. No gameplay changes.",
+                changelog: "Adds a Head beside name layout and an optional 3D head depth effect, both off by default.",
                 version_type: "release",
                 loaders: ["fabric"],
                 game_versions: [$mc],
