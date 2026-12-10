@@ -44,6 +44,11 @@ public final class HotbarHeadsClient implements ClientModInitializer {
         int headSize = Math.min(HotbarHeadsConfig.headSize, Math.max(8, screenWidth - 16));
         int gap = HotbarHeadsConfig.gap;
         int xpTop = screenHeight - XP_TEXT_TOP_OFFSET + HotbarHeadsConfig.verticalOffset;
+
+        if (showHead && showIgn && HotbarHeadsConfig.inlineHead) {
+            renderInline(graphics, client, centerX, screenWidth, headSize, gap, xpTop);
+            return;
+        }
         int headY = 0;
         int ignY = 0;
 
@@ -77,8 +82,39 @@ public final class HotbarHeadsClient implements ClientModInitializer {
                 graphics.fill(centerX - textWidth / 2 - 3, ignY - 1,
                         centerX + textWidth / 2 + 3, ignY + TEXT_HEIGHT, 0x90000000);
             }
-            graphics.drawCenteredString(client.font, visibleIgn, centerX, ignY, 0xFFFFFFFF);
+            drawCentered(graphics, client, visibleIgn, centerX, ignY);
         }
+    }
+
+    /** Head and name on one row: head on the left, name beside it. */
+    private static void renderInline(GuiGraphics graphics, Minecraft client, int centerX,
+                                     int screenWidth, int headSize, int gap, int xpTop) {
+        int spacing = gap + 2;
+        int rowHeight = Math.max(headSize, TEXT_HEIGHT);
+        int rowTop = xpTop - XP_GAP - rowHeight;
+        int maxTextWidth = Math.max(24, screenWidth - 16 - headSize - spacing);
+        String visibleIgn = fitText(client, client.player.getScoreboardName(), maxTextWidth);
+        int textWidth = client.font.width(visibleIgn);
+        int headX = centerX - (headSize + spacing + textWidth) / 2;
+        int headY = rowTop + (rowHeight - headSize) / 2;
+        int textX = headX + headSize + spacing;
+        int textY = rowTop + (rowHeight - TEXT_HEIGHT) / 2;
+
+        Identifier skinTexture = client.player.getSkin().body().texturePath();
+        graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
+                headX, headY, 8.0F, 8.0F, headSize, headSize, 8, 8, 64, 64);
+        if (HotbarHeadsConfig.showHatLayer) {
+            graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
+                    headX, headY, 40.0F, 8.0F, headSize, headSize, 8, 8, 64, 64);
+        }
+        if (HotbarHeadsConfig.showNameBackground) {
+            graphics.fill(textX - 2, textY - 1, textX + textWidth + 2, textY + TEXT_HEIGHT, 0x90000000);
+        }
+        drawCentered(graphics, client, visibleIgn, textX + textWidth / 2, textY);
+    }
+
+    private static void drawCentered(GuiGraphics graphics, Minecraft client, String text, int centerX, int y) {
+        graphics.drawCenteredString(client.font, text, centerX, y, 0xFFFFFFFF);
     }
 
     private static String fitText(Minecraft client, String text, int maxWidth) {

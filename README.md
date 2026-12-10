@@ -15,6 +15,7 @@ Your face, right where you look. Hotbar Heads is a lightweight, client-side Fabr
 - Displays your current Minecraft skin head above the XP-level text.
 - Optionally displays your in-game name directly below the head.
 - Optional skin hat/outer layer and name background.
+- Optional "Head beside name" layout: the head sits to the left of your name on one row.
 - Configurable head size, head-to-name spacing, and vertical position.
 - Responsive positioning based on the current GUI-scaled screen dimensions.
 - Long names are shortened to fit the available HUD width.
@@ -60,6 +61,7 @@ Available options:
 | IGN | Show or hide the player name below the head |
 | Hat layer | Show or hide the skin's hat/outer layer |
 | Name background | Add a subtle background behind the player name |
+| Head beside name | Put the head to the left of the name on one row instead of stacking them |
 | Head size | Set the head size from 8 to 32 GUI pixels |
 | Head/IGN gap | Adjust spacing between the head and name |
 | Vertical lift | Move the complete overlay upward |
