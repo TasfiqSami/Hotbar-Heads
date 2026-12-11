@@ -15,6 +15,7 @@ Your face, right where you look. Hotbar Heads is a lightweight, client-side Fabr
 - Displays your current Minecraft skin head above the XP-level text.
 - Optionally displays your in-game name directly below the head.
 - Optional skin hat/outer layer and name background.
+- Hotkey (default `H`, rebindable under Controls) that opens the settings screen in-game, with or without Mod Menu.
 - Optional "3D head": your head drawn as a small cube with the outer skin layer as a 3D shell, built from your live skin pixels. If the skin cannot be read it falls back to a flat head with a depth edge.
 - Optional "Head beside name" layout: the head sits to the left of your name on one row.
 - Configurable head size, head-to-name spacing, and vertical position.

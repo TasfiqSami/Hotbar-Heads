@@ -1,4 +1,6 @@
 {
+  "key.hotbar_heads.open_settings": "Open Hotbar Heads settings",
+  "key.category.hotbar_heads.main": "Hotbar Heads",
   "modmenu.nameTranslation.hotbar_heads": "Hotbar Heads",
   "modmenu.descriptionTranslation.hotbar_heads": "Live player head and name HUD overlay with configurable display options."
 }

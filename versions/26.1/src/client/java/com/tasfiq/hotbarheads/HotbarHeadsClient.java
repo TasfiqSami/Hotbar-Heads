@@ -1,9 +1,13 @@
 package com.tasfiq.hotbarheads;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -16,6 +20,9 @@ import net.minecraft.resources.Identifier;
 public final class HotbarHeadsClient implements ClientModInitializer {
     private static final Identifier HUD_ELEMENT_ID =
             Identifier.fromNamespaceAndPath("hotbar_heads", "player_head_and_ign");
+    private static final KeyMapping.Category KEY_CATEGORY =
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("hotbar_heads", "main"));
+    private static KeyMapping openSettingsKey;
     private static final int XP_TEXT_TOP_OFFSET = 35;
     private static final int XP_GAP = 3;
     private static final int TEXT_HEIGHT = 9;
@@ -23,6 +30,14 @@ public final class HotbarHeadsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HotbarHeadsConfig.load();
+
+        openSettingsKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.hotbar_heads.open_settings", InputConstants.Type.KEYSYM, InputConstants.KEY_H, KEY_CATEGORY));
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openSettingsKey.consumeClick()) {
+                if (client.screen == null) client.setScreen(new HotbarHeadsConfigScreen(null));
+            }
+        });
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.CHAT,
                 HUD_ELEMENT_ID,

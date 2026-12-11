@@ -48,18 +48,20 @@ final class VoxelHead {
         }
     }
 
-    private static void drawLayer(Fill g, int[] px, int x, int y, float unit, float e, int du) {
-        float lo = 0.5F - e;
-        float hi = 8.5F + e;
-        float t = (hi - lo) / 8.0F;
-        boolean outer = e > 0.0F;
+    private static void drawLayer(Fill g, int[] px, int x, int y, float unit, float off, int du) {
+        // Both layers use the same texel grid, so the outer layer sits exactly on the head.
+        // The outer layer is only pushed outward by "off", which gives depth without a second, larger head.
+        float lo = 0.5F;
+        float hi = 8.5F;
+        boolean outer = off > 0.0F;
 
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
                 int c = px[(8 + j) * 64 + 8 + du + i];
                 if (skip(c, outer)) continue;
-                rect(g, x + sx(lo + i * t, lo, unit), y + sy(lo + j * t, lo, unit),
-                        x + sx(lo + (i + 1) * t, lo, unit), y + sy(lo + (j + 1) * t, lo, unit),
+                float w = lo - off;
+                rect(g, x + sx(lo + i, w, unit), y + sy(lo + j, w, unit),
+                        x + sx(lo + i + 1, w, unit), y + sy(lo + j + 1, w, unit),
                         shade(c, 0.90F));
             }
         }
@@ -68,20 +70,20 @@ final class VoxelHead {
                 int c = px[r * 64 + 8 + du + i];
                 if (skip(c, outer)) continue;
                 int d = 7 - r;
-                float w0 = lo + d * t;
-                float w1 = w0 + t;
-                float x0 = x + sx(lo + i * t, (w0 + w1) / 2.0F, unit);
-                rect(g, x0, y + sy(lo, w1, unit), x0 + t * unit, y + sy(lo, w0, unit), shade(c, 1.00F));
+                float w0 = lo + d;
+                float w1 = w0 + 1.0F;
+                float x0 = x + sx(lo + i, (w0 + w1) / 2.0F, unit);
+                rect(g, x0, y + sy(lo - off, w1, unit), x0 + unit, y + sy(lo - off, w0, unit), shade(c, 1.00F));
             }
         }
         for (int d = 0; d < 8; d++) {
             for (int j = 0; j < 8; j++) {
                 int c = px[(8 + j) * 64 + 16 + du + d];
                 if (skip(c, outer)) continue;
-                float w0 = lo + d * t;
-                float w1 = w0 + t;
-                float y0 = y + sy(lo + j * t, (w0 + w1) / 2.0F, unit);
-                rect(g, x + sx(hi, w0, unit), y0, x + sx(hi, w1, unit), y0 + t * unit, shade(c, 0.72F));
+                float w0 = lo + d;
+                float w1 = w0 + 1.0F;
+                float y0 = y + sy(lo + j, (w0 + w1) / 2.0F, unit);
+                rect(g, x + sx(hi + off, w0, unit), y0, x + sx(hi + off, w1, unit), y0 + unit, shade(c, 0.72F));
             }
         }
     }
