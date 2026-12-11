@@ -37,3 +37,8 @@ jobs:
       - name: Build
         working-directory: versions/${{ matrix.minecraft }}
         run: gradle --no-daemon clean build publishToMavenLocal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hotbar-heads-${{ matrix.minecraft }}
+          path: versions/${{ matrix.minecraft }}/build/libs/hotbar-heads-*.jar
+          if-no-files-found: error

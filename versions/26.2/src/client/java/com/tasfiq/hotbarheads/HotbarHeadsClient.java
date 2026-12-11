@@ -84,7 +84,7 @@ public final class HotbarHeadsClient implements ClientModInitializer {
     /** Head and name on one row: head on the left, name beside it. */
     private static void renderInline(GuiGraphicsExtractor graphics, Minecraft client, int centerX,
                                      int screenWidth, int headSize, int gap, int xpTop) {
-        int spacing = gap + 2 + (HotbarHeadsConfig.head3d ? depthFor(headSize) : 0);
+        int spacing = gap + 2 + (HotbarHeadsConfig.head3d && VoxelHead.failed() ? depthFor(headSize) : 0);
         int rowHeight = Math.max(headSize, TEXT_HEIGHT);
         int rowTop = xpTop - XP_GAP - rowHeight;
         int maxTextWidth = Math.max(24, screenWidth - 16 - headSize - spacing);
@@ -106,6 +106,7 @@ public final class HotbarHeadsClient implements ClientModInitializer {
     /** Draws the head. With "3D head" on, darkened copies behind the face give it a thick, block-like edge. */
     private static void drawHead(GuiGraphicsExtractor graphics, Identifier skinTexture, int x, int y, int size) {
         if (HotbarHeadsConfig.head3d) {
+            if (VoxelHead.draw(graphics::fill, skinTexture, x, y, size, HotbarHeadsConfig.showHatLayer)) return;
             for (int i = depthFor(size); i >= 1; i--) {
                 graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
                         x + i, y + i, 8.0F, 8.0F, size, size, 8, 8, 64, 64);
