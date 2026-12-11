@@ -121,7 +121,7 @@ public final class HotbarHeadsClient implements ClientModInitializer {
     /** Draws the head. With "3D head" on, darkened copies behind the face give it a thick, block-like edge. */
     private static void drawHead(GuiGraphicsExtractor graphics, Identifier skinTexture, int x, int y, int size) {
         if (HotbarHeadsConfig.head3d) {
-            if (VoxelHead.draw(graphics::fill, skinTexture, x, y, size, HotbarHeadsConfig.showHatLayer)) return;
+            if (VoxelHead.draw(voxelGfx(graphics), skinTexture, x, y, size, HotbarHeadsConfig.showHatLayer)) return;
             for (int i = depthFor(size); i >= 1; i--) {
                 graphics.blit(RenderPipelines.GUI_TEXTURED, skinTexture,
                         x + i, y + i, 8.0F, 8.0F, size, size, 8, 8, 64, 64);
@@ -138,6 +138,27 @@ public final class HotbarHeadsClient implements ClientModInitializer {
 
     private static int depthFor(int size) {
         return Math.max(1, size / 8);
+    }
+
+    private static VoxelHead.Gfx voxelGfx(GuiGraphicsExtractor graphics) {
+        return new VoxelHead.Gfx() {
+            @Override
+            public void fill(int x0, int y0, int x1, int y1, int argb) {
+                graphics.fill(x0, y0, x1, y1, argb);
+            }
+
+            @Override
+            public void push(float translateX, float translateY, float scale) {
+                graphics.pose().pushMatrix();
+                graphics.pose().translate(translateX, translateY);
+                graphics.pose().scale(scale, scale);
+            }
+
+            @Override
+            public void pop() {
+                graphics.pose().popMatrix();
+            }
+        };
     }
 
     private static void drawCentered(GuiGraphicsExtractor graphics, Minecraft client, String text, int centerX, int y) {
