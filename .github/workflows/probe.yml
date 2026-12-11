@@ -17,15 +17,16 @@ jobs:
         run: gradle --no-daemon compileJava || true
       - name: javap
         run: |
-          MC=$(find ~/.gradle -name '*.jar' -path '*loom*' \( -name 'minecraft-merged*' -o -name 'minecraft-client*' -o -name 'minecraft-*.jar' \) | grep -v sources | head -5)
-          echo "MC jars: $MC"
-          FAPI=$(find ~/.gradle -name 'fabric-key-binding-api*.jar' -o -name 'fabric-key-mapping*.jar' | grep -v sources | head -3)
-          echo "FAPI jars: $FAPI"
+          find ~/.gradle -name '*.jar' | grep -E '26\.3' | grep -v -E 'sources|fabric-api|modmenu' | head -10
+          MC=$(find ~/.gradle -name '*.jar' | grep -E '26\.3' | grep -v -E 'sources|fabric-api|modmenu' | head -6)
+          FAPI=$(find ~/.gradle -name 'fabric-key-mapping-api*.jar' | grep -v sources | head -1)
+          echo "--- KeyMappingHelper"
+          javap -cp "$FAPI" net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper
           for j in $MC; do
             echo "=== $j"
-            javap -cp "$j" net.minecraft.client.KeyMapping 2>&1 | grep -E "KeyMapping\(|Category|consumeClick" | head
-            javap -cp "$j" 'com.mojang.blaze3d.platform.InputConstants$Type' 2>&1 | head -12
-            javap -cp "$j" com.mojang.blaze3d.platform.InputConstants 2>&1 | grep -E "KEY_H\b" | head -2
-            javap -cp "$j" net.minecraft.client.Minecraft 2>&1 | grep -iE "Screen" | head -12
+            javap -cp "$j" net.minecraft.client.KeyMapping 2>&1 | grep -E "KeyMapping\(|Category|consumeClick" | head -8
+            javap -cp "$j" 'com.mojang.blaze3d.platform.InputConstants$Type' 2>&1 | head -10
+            javap -cp "$j" com.mojang.blaze3d.platform.InputConstants 2>&1 | grep -E " KEY_H;" | head -2
+            javap -cp "$j" net.minecraft.client.Minecraft 2>&1 | grep -E "Screen" | head -10
+            javap -cp "$j" net.minecraft.client.gui.Gui 2>&1 | grep -E "Screen" | head -10
           done
-          for j in $FAPI; do echo "=== $j"; unzip -l "$j" | grep -iE "keybinding|keymapping" | head; done
