@@ -141,24 +141,8 @@ public final class HotbarHeadsClient implements ClientModInitializer {
     }
 
     private static VoxelHead.Gfx voxelGfx(GuiGraphicsExtractor graphics) {
-        return new VoxelHead.Gfx() {
-            @Override
-            public void fill(int x0, int y0, int x1, int y1, int argb) {
-                graphics.fill(x0, y0, x1, y1, argb);
-            }
-
-            @Override
-            public void push(float translateX, float translateY, float scale) {
-                graphics.pose().pushMatrix();
-                graphics.pose().translate(translateX, translateY);
-                graphics.pose().scale(scale, scale);
-            }
-
-            @Override
-            public void pop() {
-                graphics.pose().popMatrix();
-            }
-        };
+        return (texture, x, y, size, side) -> graphics.blit(RenderPipelines.GUI_TEXTURED, texture,
+                x, y, 0.0F, 0.0F, size, size, side, side, side, side);
     }
 
     private static void drawCentered(GuiGraphicsExtractor graphics, Minecraft client, String text, int centerX, int y) {

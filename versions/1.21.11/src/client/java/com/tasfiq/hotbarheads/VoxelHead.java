@@ -13,22 +13,16 @@ import java.util.Arrays;
  * Draws the player's head as a small rotated 3D model. The base head is a cube
  * and every visible pixel of the outer skin layer becomes a block that stands out
  * from it. The model is rasterised in software from the live skin pixels and
- * drawn as rows of coloured rectangles, so nothing is registered, replaced or
- * edited. If the skin pixels cannot be read, {@link #draw} returns false and the
+ * cached in a small texture of its own that is drawn as one quad per frame. If the skin pixels cannot be read, {@link #draw} returns false and the
  * caller falls back to the flat head.
  */
 final class VoxelHead {
     /** Minimal drawing sink so this class works on every Minecraft target. */
     interface Gfx {
-        void fill(int x0, int y0, int x1, int y1, int argb);
-
-        void push(float translateX, float translateY, float scale);
-
-        void pop();
+        void blit(Identifier texture, int x, int y, int size, int textureSide);
     }
 
-    /** Virtual pixels per GUI pixel. */
-    private static final int SS = 3;
+    private static final Identifier TEXTURE_ID = Identifier.fromNamespaceAndPath("hotbar_heads", "voxel_head");
     /** How far the outer-layer blocks stand out from the head, in skin pixels. */
     private static final double THICKNESS = 0.9;
 
@@ -56,8 +50,9 @@ final class VoxelHead {
     private static int[] builtPixels;
     private static int builtSize = -1;
     private static boolean builtHat;
-    private static int[] runs = new int[0];
-    private static int runCount;
+    private static int builtScale = -1;
+    private static boolean registered;
+    private static int textureSide;
     private static boolean failed;
 
     private VoxelHead() {}
@@ -71,18 +66,15 @@ final class VoxelHead {
         try {
             int[] px = pixels(skin);
             if (px == null) return false;
-            if (px != builtPixels || size != builtSize || hat != builtHat) {
-                build(px, size, hat);
+            int scale = Math.max(2, Math.min(4, Minecraft.getInstance().getWindow().getGuiScale()));
+            if (px != builtPixels || size != builtSize || hat != builtHat || scale != builtScale || !registered) {
+                build(px, size, hat, scale);
                 builtPixels = px;
                 builtSize = size;
                 builtHat = hat;
+                builtScale = scale;
             }
-            g.push(x, y, 1.0F / SS);
-            for (int k = 0; k < runCount; k++) {
-                int o = k * 4;
-                g.fill(runs[o], runs[o + 1], runs[o + 2], runs[o + 1] + 1, runs[o + 3]);
-            }
-            g.pop();
+            g.blit(TEXTURE_ID, x, y, size, textureSide);
             return true;
         } catch (Throwable error) {
             failed = true;
@@ -91,34 +83,25 @@ final class VoxelHead {
         }
     }
 
-    private static void build(int[] px, int size, boolean hat) {
-        Raster raster = new Raster(px, size * SS, hat);
+    /** Renders the model once into a texture; every frame afterwards is a single textured quad. */
+    private static void build(int[] px, int size, boolean hat, int scale) {
+        int side = size * scale;
+        Raster raster = new Raster(px, side, hat);
         raster.render();
-        int w = raster.w;
-        int h = raster.h;
-        int[] out = new int[256];
-        int count = 0;
-        for (int yy = 0; yy < h; yy++) {
-            int xx = 0;
-            while (xx < w) {
-                int c = raster.color[yy * w + xx];
-                if (c == 0) {
-                    xx++;
-                    continue;
-                }
-                int start = xx;
-                while (xx < w && raster.color[yy * w + xx] == c) xx++;
-                if ((count + 1) * 4 > out.length) out = Arrays.copyOf(out, out.length * 2);
-                int o = count * 4;
-                out[o] = start;
-                out[o + 1] = yy;
-                out[o + 2] = xx;
-                out[o + 3] = c;
-                count++;
+        Minecraft client = Minecraft.getInstance();
+        if (registered) client.getTextureManager().release(TEXTURE_ID);
+        registered = false;
+        DynamicTexture texture = new DynamicTexture(() -> "hotbar_heads_voxel_head", side, side, false);
+        NativeImage image = texture.getPixels();
+        for (int yy = 0; yy < side; yy++) {
+            for (int xx = 0; xx < side; xx++) {
+                image.setPixel(xx, yy, raster.color[yy * side + xx]);
             }
         }
-        runs = out;
-        runCount = count;
+        texture.upload();
+        client.getTextureManager().register(TEXTURE_ID, texture);
+        registered = true;
+        textureSide = side;
     }
 
     /** One software render of the head into a small colour buffer. */
@@ -288,7 +271,7 @@ final class VoxelHead {
             }
             if (nz >= 0) return;
 
-            double light = 0.45 + 0.55 * Math.max(0.0, nx * LX + ny * LY + nz * LZ);
+            double light = 0.68 + 0.32 * Math.max(0.0, nx * LX + ny * LY + nz * LZ);
             int r = (int) (((argb >> 16) & 0xFF) * light);
             int g = (int) (((argb >> 8) & 0xFF) * light);
             int b = (int) ((argb & 0xFF) * light);
